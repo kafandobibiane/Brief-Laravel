@@ -1,58 +1,67 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Gestion des etudiants avec Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Cette application Laravel permet de gerer une liste d'etudiants avec les operations CRUD essentielles :
 
-## About Laravel
+- ajouter un etudiant
+- afficher la liste des etudiants
+- modifier un etudiant
+- supprimer un etudiant
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fonctionnalites
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- formulaire d'ajout avec validation serveur
+- formulaire de modification reutilisant la meme structure que l'ajout
+- suppression depuis la liste avec confirmation
+- affichage des messages de succes apres chaque action
+- architecture MVC simple a presenter dans un exercice Laravel
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Structure principale
 
-## Learning Laravel
+- `app/Models/Etudiant.php` : modele Eloquent lie a la table `etudiants`
+- `app/Http/Controllers/EtudiantController.php` : logique CRUD
+- `routes/web.php` : routes web de l'application
+- `resources/views/etudiants/index.blade.php` : tableau des etudiants avec actions
+- `resources/views/etudiants/create.blade.php` : page d'ajout
+- `resources/views/etudiants/edit.blade.php` : page de modification
+- `resources/views/etudiants/partials/form.blade.php` : formulaire mutualise
+- `DOCUMENTATION.txt` : documentation detaillee du projet
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Routes disponibles
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- `GET /` : page d'accueil
+- `GET /etudiants` : liste des etudiants
+- `GET /etudiants/creer` : formulaire d'ajout
+- `POST /etudiants` : enregistrement d'un etudiant
+- `GET /etudiants/{etudiant}/modifier` : formulaire de modification
+- `PUT /etudiants/{etudiant}` : mise a jour d'un etudiant
+- `DELETE /etudiants/{etudiant}` : suppression d'un etudiant
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Installation
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+1. Installer les dependances :
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+2. Configurer le fichier `.env` pour la base de donnees MySQL.
 
-## Contributing
+3. Creer la base, puis lancer les migrations et les donnees de test :
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan migrate:fresh --seed
+```
 
-## Code of Conduct
+4. Lancer le serveur local :
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan serve
+```
 
-## Security Vulnerabilities
+5. Ouvrir `http://127.0.0.1:8000`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Notes de presentation
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- la validation est centralisee dans le controller pour l'ajout et la modification
+- le formulaire a ete factorise dans un partial Blade pour mieux structurer les fichiers
+- la suppression utilise une requete `DELETE` avec protection CSRF
