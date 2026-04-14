@@ -97,12 +97,12 @@
 
 <div class="cards">
     <div class="card">
-        <h3>Enregistrement</h3>
-        <p>Ajoutez des etudiants via un formulaire valide avec verification des donnees.</p>
+        <h3>Ajout et modification</h3>
+        <p>Ajoutez puis mettez a jour les informations d'un etudiant avec validation des donnees.</p>
     </div>
     <div class="card">
-        <h3>Affichage</h3>
-        <p>Consultez la liste complete des etudiants enregistres dans la base de donnees.</p>
+        <h3>Affichage et suppression</h3>
+        <p>Consultez la liste complete et supprimez un enregistrement devenu inutile en un clic.</p>
     </div>
     <div class="card">
         <h3>Architecture MVC</h3>

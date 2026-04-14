@@ -96,6 +96,36 @@
         overflow-x: auto;
     }
 
+    .actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .btn-action {
+        display: inline-block;
+        padding: 8px 14px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-edit {
+        background-color: #e8f0fe;
+        color: #1a56db;
+    }
+
+    .btn-delete {
+        background-color: #fdecea;
+        color: #c0392b;
+    }
+
+    .delete-form {
+        margin: 0;
+    }
+
     @media (max-width: 768px) {
         .page-header {
             flex-direction: column;
@@ -129,6 +159,7 @@
                     <th>Email</th>
                     <th>Filiere</th>
                     <th>Age</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -139,6 +170,16 @@
                         <td>{{ $etudiant->email }}</td>
                         <td><span class="badge">{{ $etudiant->filiere }}</span></td>
                         <td>{{ $etudiant->age }} ans</td>
+                        <td>
+                            <div class="actions">
+                                <a href="{{ route('etudiants.edit', $etudiant) }}" class="btn-action btn-edit">Modifier</a>
+                                <form action="{{ route('etudiants.destroy', $etudiant) }}" method="POST" class="delete-form" onsubmit="return confirm('Voulez-vous vraiment supprimer cet etudiant ?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn-action btn-delete">Supprimer</button>
+                                </form>
+                            </div>
+                        </td>
                     </tr>
                 @endforeach
             </tbody>

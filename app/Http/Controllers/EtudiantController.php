@@ -21,16 +21,42 @@ class EtudiantController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $donneesValidees = $this->validateEtudiant($request);
+
+        Etudiant::create($donneesValidees);
+
+        return redirect()->route('etudiants.index')->with('success', 'Etudiant enregistre avec succes.');
+    }
+
+    public function edit(Etudiant $etudiant)
+    {
+        return view('etudiants.edit', compact('etudiant'));
+    }
+
+    public function update(Request $request, Etudiant $etudiant)
+    {
+        $donneesValidees = $this->validateEtudiant($request, $etudiant->id);
+
+        $etudiant->update($donneesValidees);
+
+        return redirect()->route('etudiants.index')->with('success', 'Etudiant modifie avec succes.');
+    }
+
+    public function destroy(Etudiant $etudiant)
+    {
+        $etudiant->delete();
+
+        return redirect()->route('etudiants.index')->with('success', 'Etudiant supprime avec succes.');
+    }
+
+    private function validateEtudiant(Request $request, ?int $etudiantId = null): array
+    {
+        return $request->validate([
             'nom' => 'required|string|max:100',
             'prenom' => 'required|string|max:100',
-            'email' => 'required|email|unique:etudiants,email',
+            'email' => 'required|email|unique:etudiants,email,' . $etudiantId,
             'filiere' => 'required|string|max:100',
             'age' => 'required|integer|min:15|max:60',
         ]);
-
-        Etudiant::create($request->only(['nom', 'prenom', 'email', 'filiere', 'age']));
-
-        return redirect()->route('etudiants.index')->with('success', 'Etudiant enregistre avec succes.');
     }
 }
